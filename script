@@ -1,0 +1,30 @@
+#!/bin/bash
+#SBATCH -A Project-number
+#SBATCH -t 012:00:00
+#SBATCH --ntasks-per-node 12
+#SBATCH -N 5
+#SBATCH --exclusive
+#SBATCH -J Fin-cp
+
+
+module load VASP-VTST/3.2-sol-5.4.4.16052018-nsc2-intel-2018a-eb
+
+#module load vasp/5.4.1-05Feb16
+#mpprun  /software/apps/vasp/5.3.3-18Dec12/default/vasp
+#mpprun /software/sse/manual/vasp-vtst/5.4.4.16052018/3.2-sol/nsc1/vasp-gamma
+
+#module load python/2.7.6
+#python bh_modificado.py
+
+### To run in one go
+cd 00
+mpprun vasp-gamma
+cd ../06
+mpprun vasp-gamma
+cd ..
+#/home/x_deosi/bin1/./nebmake.pl 00/CONTCAR 06/CONTCAR 5
+#nebmake.pl 00/CONTCAR 06/CONTCAR 5
+#mpprun vasp-half
+
+### To run in one go
+mpprun vasp-gamma
